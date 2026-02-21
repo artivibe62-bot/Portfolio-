@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feryal - Designer Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&amp;family=DM+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    
+    .font-heading { font-family: 'Syne', sans-serif; }
+    .font-body { font-family: 'DM Sans', sans-serif; }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+    
+    @keyframes float-delayed {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(-3deg); }
+    }
+    
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    
+    .animate-float { animation: float 6s ease-in-out infinite; }
+    .animate-float-delayed { animation: float-delayed 8s ease-in-out infinite; }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, var(--primary-action), var(--secondary-action));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px);
+    }
+    
+    .skill-bar {
+      transition: width 1s ease-out;
+    }
+    
+    :root {
+      --background: #0a0a0f;
+      --surface: #16161d;
+      --text: #f0f0f5;
+      --primary-action: #8b5cf6;
+      --secondary-action: #06b6d4;
+    }
+    
+    html { scroll-behavior: smooth; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body overflow-auto" style="background-color: var(--background); color: var(--text);">
+  <div id="app" class="w-full h-full">
+   <!-- Navigation -->
+   <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-4" style="background: linear-gradient(to bottom, var(--background), transparent);">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+     <a href="#hero" class="font-heading font-bold text-xl w-10 h-10 rounded-lg flex items-center justify-center" style="background: #FFB6D9; color: #0a0a0f;">FB</a>
+     <div class="flex gap-8">
+      <a href="#about" class="text-sm opacity-70 hover:opacity-100 transition-opacity">About</a> <a href="#work" class="text-sm opacity-70 hover:opacity-100 transition-opacity">Work</a> <a href="#skills" class="text-sm opacity-70 hover:opacity-100 transition-opacity">Skills</a> <a href="#contact" class="text-sm opacity-70 hover:opacity-100 transition-opacity">Contact</a>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section id="hero" class="min-h-screen flex items-center justify-center relative px-6 py-24">
+    <!-- Decorative Elements -->
+    <div class="absolute top-20 left-10 w-32 h-32 rounded-full opacity-20 animate-float" style="background: var(--primary-action); filter: blur(60px);"></div>
+    <div class="absolute bottom-32 right-20 w-48 h-48 rounded-full opacity-20 animate-float-delayed" style="background: var(--secondary-action); filter: blur(80px);"></div><!-- Geometric Shapes -->
+    <svg class="absolute top-32 right-32 w-16 h-16 opacity-30 animate-float" viewbox="0 0 100 100">
+     <polygon points="50,10 90,90 10,90" fill="none" stroke="var(--primary-action)" stroke-width="2" />
+    </svg>
+    <svg class="absolute bottom-40 left-20 w-12 h-12 opacity-30 animate-float-delayed" viewbox="0 0 100 100">
+     <circle cx="50" cy="50" r="40" fill="none" stroke="var(--secondary-action)" stroke-width="2" />
+    </svg>
+    <div class="text-center max-w-4xl relative z-10">
+     <p class="text-sm tracking-[0.3em] uppercase mb-6 opacity-60">Web Designer &amp; Developer</p>
+     <h1 id="hero-name" class="font-heading font-extrabold text-6xl md:text-8xl mb-6 leading-tight">Feryal</h1>
+     <p id="hero-tagline" class="text-xl md:text-2xl opacity-70 max-w-2xl mx-auto mb-12">Crafting digital experiences that blend aesthetics with functionality</p>
+     <div class="flex gap-4 justify-center">
+      <a href="#work" class="px-8 py-4 rounded-full font-medium transition-all hover:scale-105" style="background: var(--primary-action);"> View My Work </a> <a href="#contact" class="px-8 py-4 rounded-full font-medium border transition-all hover:scale-105" style="border-color: var(--text); opacity: 0.7;"> Get In Touch </a>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+     <div class="grid md:grid-cols-2 gap-16 items-center">
+      <div>
+       <p class="text-sm tracking-[0.2em] uppercase mb-4" style="color: var(--secondary-action);">About Me</p>
+       <h2 class="font-heading font-bold text-4xl md:text-5xl mb-6">Designer by day,<br><span class="gradient-text">developer</span> by night</h2>
+       <p id="about-text" class="text-lg opacity-70 leading-relaxed mb-8">With over 10 years of experience in creating digital products, I specialize in bridging the gap between beautiful design and clean code. I believe that great websites should not only look stunning but also provide seamless user experiences.</p>
+       <div class="flex gap-6">
+        <div class="text-center">
+         <p class="font-heading font-bold text-3xl" style="color: var(--primary-action);">10+</p>
+         <p class="text-sm opacity-60">Years</p>
+        </div>
+        <div class="text-center">
+         <p class="font-heading font-bold text-3xl" style="color: var(--primary-action);">50+</p>
+         <p class="text-sm opacity-60">Projects</p>
+        </div>
+        <div class="text-center">
+         <p class="font-heading font-bold text-3xl" style="color: var(--primary-action);">30+</p>
+         <p class="text-sm opacity-60">Clients</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Work Section -->
+   <section id="work" class="py-24 px-6" style="background: var(--surface);">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-16">
+      <p class="text-sm tracking-[0.2em] uppercase mb-4" style="color: var(--secondary-action);">Portfolio</p>
+      <h2 class="font-heading font-bold text-4xl md:text-5xl">Selected <span class="gradient-text">Work</span></h2>
+     </div>
+     <div class="grid md:grid-cols-2 gap-8">
+      <!-- Project 1 -->
+      <div class="card-hover rounded-2xl p-8" style="background: var(--background); border: 2px solid var(--surface);">
+       <p class="text-xs uppercase tracking-wider opacity-50 mb-3">Tourism Platform</p>
+       <h3 class="font-heading font-semibold text-3xl mb-4" style="color: var(--primary-action);">Oparcoure</h3>
+       <p class="text-sm opacity-60 mb-4">A modern tourism web application for destination discovery and tour booking</p>
+       <p class="text-xs opacity-40"><strong>Tech:</strong> Next.js, NestJS, PostgreSQL, Stripe, Google Maps</p>
+      </div><!-- Project 2 -->
+      <div class="card-hover rounded-2xl p-8" style="background: var(--background); border: 2px solid var(--surface);">
+       <p class="text-xs uppercase tracking-wider opacity-50 mb-3">Website Design</p>
+       <h3 class="font-heading font-semibold text-3xl mb-4" style="color: var(--secondary-action);">Bou'sol</h3>
+       <p class="text-sm opacity-60 mb-4">Custom website redesign with improved layout and interactive elements</p>
+       <p class="text-xs opacity-40"><strong>Tech:</strong> HTML, CSS, JavaScript</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Skills Section -->
+   <section id="skills" class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-16">
+      <p class="text-sm tracking-[0.2em] uppercase mb-4" style="color: var(--secondary-action);">Expertise</p>
+      <h2 class="font-heading font-bold text-4xl md:text-5xl">Skills &amp; <span class="gradient-text">Tools</span></h2>
+     </div>
+     <div class="grid md:grid-cols-2 gap-12">
+      <div>
+       <h3 class="font-heading font-semibold text-xl mb-6">Design</h3>
+       <div class="space-y-6">
+        <div>
+         <div class="flex justify-between mb-2">
+          <span class="text-sm">UI/UX Design</span> <span class="text-sm opacity-60">95%</span>
+         </div>
+         <div class="h-2 rounded-full" style="background: var(--surface);">
+          <div class="skill-bar h-full rounded-full" style="width: 95%; background: linear-gradient(90deg, var(--primary-action), var(--secondary-action));"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2">
+          <span class="text-sm">Figma</span> <span class="text-sm opacity-60">90%</span>
+         </div>
+         <div class="h-2 rounded-full" style="background: var(--surface);">
+          <div class="skill-bar h-full rounded-full" style="width: 90%; background: linear-gradient(90deg, var(--primary-action), var(--secondary-action));"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2">
+          <span class="text-sm">Motion Design</span> <span class="text-sm opacity-60">80%</span>
+         </div>
+         <div class="h-2 rounded-full" style="background: var(--surface);">
+          <div class="skill-bar h-full rounded-full" style="width: 80%; background: linear-gradient(90deg, var(--primary-action), var(--secondary-action));"></div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div>
+       <h3 class="font-heading font-semibold text-xl mb-6">Development</h3>
+       <div class="space-y-6">
+        <div>
+         <div class="flex justify-between mb-2">
+          <span class="text-sm">HTML/CSS</span> <span class="text-sm opacity-60">95%</span>
+         </div>
+         <div class="h-2 rounded-full" style="background: var(--surface);">
+          <div class="skill-bar h-full rounded-full" style="width: 95%; background: linear-gradient(90deg, var(--primary-action), var(--secondary-action));"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2">
+          <span class="text-sm">JavaScript/React</span> <span class="text-sm opacity-60">88%</span>
+         </div>
+         <div class="h-2 rounded-full" style="background: var(--surface);">
+          <div class="skill-bar h-full rounded-full" style="width: 88%; background: linear-gradient(90deg, var(--primary-action), var(--secondary-action));"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2">
+          <span class="text-sm">Node.js</span> <span class="text-sm opacity-60">75%</span>
+         </div>
+         <div class="h-2 rounded-full" style="background: var(--surface);">
+          <div class="skill-bar h-full rounded-full" style="width: 75%; background: linear-gradient(90deg, var(--primary-action), var(--secondary-action));"></div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Tool Icons -->
+     <div class="mt-16 flex flex-wrap justify-center gap-8 opacity-50">
+      <div class="flex flex-col items-center gap-2">
+       <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: var(--surface);">
+        <span class="text-xl">🎨</span>
+       </div><span class="text-xs">Figma</span>
+      </div>
+      <div class="flex flex-col items-center gap-2">
+       <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: var(--surface);">
+        <span class="text-xl">⚛️</span>
+       </div><span class="text-xs">React</span>
+      </div>
+      <div class="flex flex-col items-center gap-2">
+       <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: var(--surface);">
+        <span class="text-xl">🟨</span>
+       </div><span class="text-xs">JavaScript</span>
+      </div>
+      <div class="flex flex-col items-center gap-2">
+       <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: var(--surface);">
+        <span class="text-xl">🌐</span>
+       </div><span class="text-xs">HTML/CSS</span>
+      </div>
+      <div class="flex flex-col items-center gap-2">
+       <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: var(--surface);">
+        <span class="text-xl">🟢</span>
+       </div><span class="text-xs">Node.js</span>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="py-24 px-6" style="background: var(--surface);">
+    <div class="max-w-4xl mx-auto text-center">
+     <p class="text-sm tracking-[0.2em] uppercase mb-4" style="color: var(--secondary-action);">Get In Touch</p>
+     <h2 class="font-heading font-bold text-4xl md:text-5xl mb-6">Let's create something <span class="gradient-text">amazing</span></h2>
+     <p class="text-lg opacity-70 mb-12 max-w-2xl mx-auto">Have a project in mind? I'd love to hear about it. Let's discuss how we can work together to bring your ideas to life.</p><a id="contact-email-link" href="mailto:artivibe62@gmail.com" class="inline-flex items-center gap-3 px-8 py-4 rounded-full font-medium text-lg transition-all hover:scale-105" style="background: var(--primary-action);">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+      </svg><span id="contact-email-text">artivibe62@gmail.com</span> </a><!-- Social Links -->
+     <div class="flex justify-center gap-8 mt-12">
+      <div class="flex flex-col items-center gap-3">
+       <a href="https://instagram.com/faerweb" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background: var(--background);">
+        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM12 5.838c-3.403 0-6.162 2.759-6.162 6.162 0 3.403 2.759 6.162 6.162 6.162 3.403 0 6.162-2.759 6.162-6.162 0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+        </svg></a> <span class="text-xs opacity-70 font-medium">Faerweb</span>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="py-8 px-6 text-center" style="background: var(--background);">
+    <p class="text-sm opacity-50">© 2026 Feryal. Crafted with passion.</p>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      hero_name: "Feryal",
+      hero_title: "Web Designer & Developer",
+      hero_tagline: "Crafting digital experiences that blend aesthetics with functionality",
+      about_text: "With over 10 years of experience in creating digital products, I specialize in bridging the gap between beautiful design and clean code. I believe that great websites should not only look stunning but also provide seamless user experiences.",
+      contact_email: "artivibe62@gmail.com",
+      background_color: "#0a0a0f",
+      surface_color: "#16161d",
+      text_color: "#f0f0f5",
+      primary_action_color: "#8b5cf6",
+      secondary_action_color: "#06b6d4",
+      font_family: "Syne",
+      font_size: 16
+    };
+
+    async function onConfigChange(config) {
+      // Update CSS variables for colors
+      document.documentElement.style.setProperty('--background', config.background_color || defaultConfig.background_color);
+      document.documentElement.style.setProperty('--surface', config.surface_color || defaultConfig.surface_color);
+      document.documentElement.style.setProperty('--text', config.text_color || defaultConfig.text_color);
+      document.documentElement.style.setProperty('--primary-action', config.primary_action_color || defaultConfig.primary_action_color);
+      document.documentElement.style.setProperty('--secondary-action', config.secondary_action_color || defaultConfig.secondary_action_color);
+
+      // Update body colors
+      document.body.style.backgroundColor = config.background_color || defaultConfig.background_color;
+      document.body.style.color = config.text_color || defaultConfig.text_color;
+
+      // Update font family
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      document.querySelectorAll('.font-heading').forEach(el => {
+        el.style.fontFamily = `${fontFamily}, Syne, sans-serif`;
+      });
+
+      // Update font size
+      const baseSize = config.font_size || defaultConfig.font_size;
+      document.body.style.fontSize = `${baseSize}px`;
+
+      // Update hero content
+      const heroName = document.getElementById('hero-name');
+      if (heroName) {
+        const name = config.hero_name || defaultConfig.hero_name;
+        const nameParts = name.split(' ');
+        if (nameParts.length > 1) {
+          heroName.innerHTML = `${nameParts[0]} <span class="gradient-text">${nameParts.slice(1).join(' ')}</span>`;
+        } else {
+          heroName.innerHTML = `<span class="gradient-text">${name}</span>`;
+        }
+      }
+
+      const heroTagline = document.getElementById('hero-tagline');
+      if (heroTagline) {
+        heroTagline.textContent = config.hero_tagline || defaultConfig.hero_tagline;
+      }
+
+      // Update about text
+      const aboutText = document.getElementById('about-text');
+      if (aboutText) {
+        aboutText.textContent = config.about_text || defaultConfig.about_text;
+      }
+
+      // Update contact email
+      const contactEmailLink = document.getElementById('contact-email-link');
+      const contactEmailText = document.getElementById('contact-email-text');
+      const email = config.contact_email || defaultConfig.contact_email;
+      if (contactEmailLink) {
+        contactEmailLink.href = `mailto:${email}`;
+      }
+      if (contactEmailText) {
+        contactEmailText.textContent = email;
+      }
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => { config.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => { config.surface_color = value; window.elementSdk.setConfig({ surface_color: value }); }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+          },
+          {
+            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+            set: (value) => { config.primary_action_color = value; window.elementSdk.setConfig({ primary_action_color: value }); }
+          },
+          {
+            get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+            set: (value) => { config.secondary_action_color = value; window.elementSdk.setConfig({ secondary_action_color: value }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => { config.font_family = value; window.elementSdk.setConfig({ font_family: value }); }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => { config.font_size = value; window.elementSdk.setConfig({ font_size: value }); }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["hero_name", config.hero_name || defaultConfig.hero_name],
+        ["hero_title", config.hero_title || defaultConfig.hero_title],
+        ["hero_tagline", config.hero_tagline || defaultConfig.hero_tagline],
+        ["about_text", config.about_text || defaultConfig.about_text],
+        ["contact_email", config.contact_email || defaultConfig.contact_email]
+      ]);
+    }
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d16aa6150722a0d',t:'MTc3MTY4MTMzMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
